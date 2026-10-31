@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una carta para ti ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffb6c9, #ffcce0, #ffe4ec);
+    font-family: 'Georgia', serif;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    padding: 20px;
+}
+
+h1 {
+    color: #b52b59;
+    margin-bottom: 35px;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #ff7298;
+    margin: 80px auto;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 10px 30px #b64c7055;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 110px solid #ff477e;
+    transform-origin: top;
+    transition: transform 0.8s;
+    z-index: 4;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope::after {
+    content: "❤️";
+    position: absolute;
+    top: 75px;
+    left: 125px;
+    font-size: 45px;
+    z-index: 5;
+    transition: 0.5s;
+}
+
+.envelope.open::after {
+    opacity: 0;
+}
+
+.letter {
+    position: absolute;
+    width: 270px;
+    height: 180px;
+    background: #fff8fa;
+    left: 15px;
+    top: 10px;
+    border-radius: 8px;
+    padding: 20px;
+    transition: all 1s;
+    overflow: hidden;
+    opacity: 0;
+    z-index: 2;
+}
+
+.envelope.open .letter {
+    height: 480px;
+    width: min(340px, 90vw);
+    left: 50%;
+    top: -130px;
+    transform: translateX(-50%);
+    opacity: 1;
+    z-index: 6;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px #a83d6055;
+}
+
+.letter h2 {
+    color: #d6336c;
+    margin-bottom: 15px;
+}
+
+.flowers {
+    font-size: 55px;
+    margin: 15px 0;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.poem {
+    color: #963653;
+    line-height: 1.7;
+    font-size: 15px;
+    margin: 15px 0;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff245f;
+    font-size: 25px;
+    animation: rise 5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+button {
+    border: none;
+    background: #d6336c;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 8px;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #a91e50;
+}
+
+.hint {
+    color: #a52d56;
+    font-size: 16px;
+    margin-top: -50px;
+}
+
+.signature {
+    color: #d6336c;
+    font-style: italic;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💌 Una sorpresa para ti 💌</h1>
+
+    <div class="envelope" id="envelope"
+         onclick="openLetter()">
+
+        <div class="letter">
+
+            <h2>Para alguien especial ❤️</h2>
+
+            <div class="flowers">
+                💐🌹🌷
+                <br>
+                🌸💖🌸
+            </div>
+
+            <h3 style="color:#d6336c">
+                Un poema para ti
+            </h3>
+
+            <div class="poem">
+                Si las estrellas pudieran hablar,<br>
+                contarían cuánto te quiero,<br>
+                porque no existe en este mundo<br>
+                alguien que brille como tú en el cielo.<br><br>
+
+                Eres la flor de mi jardín,<br>
+                la sonrisa de mis mañanas,<br>
+                el pensamiento más bonito<br>
+                que mi corazón guarda con ganas.<br><br>
+
+                Y si tuviera mil vidas,<br>
+                mil veces te elegiría,<br>
+                porque entre millones de personas,<br>
+                tú eres mi alegría. ❤️
+            </div>
+
+            <div class="flowers">
+                💗🌹💗
+            </div>
+
+            <p class="signature">
+                Con mucho cariño, para ti. 💕
+            </p>
+
+        </div>
+    </div>
+
+    <p class="hint" id="hint">
+        Toca el sobre para descubrir tu sorpresa ❤️
+    </p>
+
+    <button onclick="toggleMusic()" id="musicBtn">
+        🎵 Reproducir música
+    </button>
+
+    <button onclick="closeLetter()">
+        💌 Cerrar carta
+    </button>
+
+</div>
+
+<script>
+const envelope = document.getElementById("envelope");
+const hint = document.getElementById("hint");
+
+function openLetter() {
+    envelope.classList.add("open");
+    hint.textContent = "Una pequeña sorpresa hecha con amor ❤️";
+    createHearts();
+}
+
+function closeLetter() {
+    envelope.classList.remove("open");
+    hint.textContent = "Toca el sobre para descubrir tu sorpresa ❤️";
+}
+
+// Corazones flotantes
+function createHearts() {
+    for (let i = 0; i < 20; i++) {
+        setTimeout(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = ["❤️", "💕", "💗", "💖"][
+                Math.floor(Math.random() * 4)
+            ];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration =
+                (3 + Math.random() * 3) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6000);
+        }, i * 150);
+    }
+}
+
+// Música romántica original generada con Web Audio
+let audioContext;
+let musicPlaying = false;
+let musicTimer;
+let noteIndex = 0;
+
+const melody = [
+    [261.63, 329.63, 392.00],
+    [293.66, 349.23, 440.00],
+    [261.63, 329.63, 392.00],
+    [220.00, 261.63, 329.63],
+    [261.63, 329.63, 392.00],
+    [246.94, 293.66, 369.99],
+    [220.00, 261.63, 329.63],
+    [196.00, 246.94, 293.66]
+];
+
+function playChord(notes) {
+    notes.forEach((frequency, index) => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(0, audioContext.currentTime);
+        gain.gain.linearRampToValueAtTime(
+            0.045, audioContext.currentTime + 0.1
+        );
+        gain.gain.exponentialRampToValueAtTime(
+            0.001, audioContext.currentTime + 1.5
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 1.6);
+    });
+}
+
+function toggleMusic() {
+    const btn = document.getElementById("musicBtn");
+
+    if (!audioContext) {
+        audioContext = new (
+            window.AudioContext || window.webkitAudioContext
+        )();
+    }
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    if (!musicPlaying) {
+        musicPlaying = true;
+        btn.innerHTML = "⏸️ Pausar música";
+
+        playChord(melody[noteIndex]);
+
+        musicTimer = setInterval(() => {
+            noteIndex = (noteIndex + 1) % melody.length;
+            playChord(melody[noteIndex]);
+        }, 1600);
+
+    } else {
+        musicPlaying = false;
+        clearInterval(musicTimer);
+        btn.innerHTML = "🎵 Reproducir música";
+    }
+}
+</script>
+
+</body>
+</html>
